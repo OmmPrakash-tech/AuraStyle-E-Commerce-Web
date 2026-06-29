@@ -1,0 +1,13 @@
+Flask
+Flask-Cors
+Flask-SQLAlchemy
+psycopg2-binary
+python-dotenv
+torch
+torchvision
+git+https://github.com/openai/CLIP.git
+Pillow
+numpy
+faiss-cpu
+scikit-learn
+Werkzeug
