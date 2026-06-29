@@ -2,6 +2,9 @@ from flask import Flask
 from flask_cors import CORS
 from flask import send_from_directory
 import os
+from services.clip_service import get_text_embedding
+from services.vector_service import VectorDatabase
+from models import Product
 
 from config import Config
 from database import db

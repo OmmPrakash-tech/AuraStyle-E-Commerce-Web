@@ -1,0 +1,6 @@
+{
+  "name": "AuraStyle",
+  "description": "AI-powered luxury fashion e-commerce platform with cinematic 3D motion, realistic animations, and curated styling assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
