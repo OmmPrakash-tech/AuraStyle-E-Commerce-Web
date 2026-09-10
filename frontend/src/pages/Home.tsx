@@ -1,23 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
-import { useStore } from '../hooks/useStore';
-import { HeroSection } from '../components/Hero/HeroSection';
-import { ProductGrid } from '../components/Products/ProductGrid';
-import { Button } from '../components/Common/Button';
-import { Sparkles, Calendar, Award, Scissors, ArrowRight } from 'lucide-react';
+import React, { useEffect, useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useStore } from "../hooks/useStore";
+import { HeroSection } from "../components/Hero/HeroSection";
+import { ProductGrid } from "../components/Products/ProductGrid";
+import { Button } from "../components/Common/Button";
+import { Sparkles, Calendar, Award, Scissors, ArrowRight } from "lucide-react";
 
-export const Home: React.FC<{ onQuickView: (product: any) => void }> = ({ onQuickView }) => {
+export const Home: React.FC<{ onQuickView: (product: any) => void }> = ({
+  onQuickView,
+}) => {
   const { setActivePage, showToast } = useStore();
-
-  // Premium Count-Up Stats
-  const [stats, setStats] = useState({ artisans: 0, locations: 0, members: 0 });
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setStats({ artisans: 142, locations: 8, members: 4200 });
-    }, 400);
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
     <div className="space-y-24 pb-24" id="home-page">
@@ -36,18 +28,24 @@ export const Home: React.FC<{ onQuickView: (product: any) => void }> = ({ onQuic
           transition={{ duration: 1 }}
           className="space-y-6"
         >
-          <span className="text-[11px] font-mono text-indigo-500 dark:text-indigo-400 uppercase tracking-[0.3em] block font-semibold">
+          <span className="text-xs font-mono text-indigo-500 dark:text-indigo-400 uppercase tracking-[0.3em] block font-semibold">
             MIND OF THE ATELIER
           </span>
           <h2 className="text-3xl md:text-5xl font-serif italic text-neutral-900 dark:text-white tracking-tight leading-tight">
-            Curated Elegance, <span className="not-italic font-sans font-black tracking-normal uppercase bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">Tailored</span> via Intelligence.
+            Curated Elegance,{" "}
+            <span className="not-italic font-sans font-black tracking-normal uppercase bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+              Tailored
+            </span>{" "}
+            via Intelligence.
           </h2>
           <p className="text-sm md:text-base text-neutral-500 dark:text-neutral-400 leading-relaxed font-light">
-            At AuraStyle, we believe luxury is a deeply personal alignment of structure, materials, and motion. By blending centuries-old European craftsmanship with advanced neural shape metrics, we curate garments that drape with natural flow, complementing your unique silhouette and style pattern.
+            At AuraStyle, we believe personal style starts with pieces you love
+            to wear. Explore apparel, footwear and accessories, and use your
+            personal stylist to find options that suit your everyday life.
           </p>
           <div className="pt-2">
-            <Button variant="secondary" onClick={() => setActivePage('shop')}>
-              Examine Our Philosophy
+            <Button variant="secondary" onClick={() => setActivePage("shop")}>
+              Explore the collection
             </Button>
           </div>
         </motion.div>
@@ -57,7 +55,7 @@ export const Home: React.FC<{ onQuickView: (product: any) => void }> = ({ onQuic
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.2, ease: 'easeOut' }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
           className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-neutral-100 dark:bg-neutral-900 shadow-2xl group"
         >
           <img
@@ -76,19 +74,19 @@ export const Home: React.FC<{ onQuickView: (product: any) => void }> = ({ onQuic
         id="metrics-section"
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
-          
           <div className="space-y-4 border-b md:border-b-0 md:border-r border-neutral-800 pb-8 md:pb-0 md:pr-8">
             <Scissors className="w-6 h-6 text-indigo-400 mx-auto md:mx-0" />
             <div>
               <span className="text-4xl font-mono font-bold block bg-gradient-to-r from-indigo-300 to-purple-300 bg-clip-text text-transparent">
-                {stats.artisans > 0 ? stats.artisans : '—'}
+                ₹3,000
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 mt-2 block">
-                Bespoke Guild Artisans
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 mt-2 block">
+                Free shipping threshold
               </span>
             </div>
             <p className="text-xs text-neutral-500 leading-relaxed">
-              Master tailors shaping natural fibers across Florence, Paris, and Kobe workshops.
+              Enjoy free shipping on orders of ₹3,000 or more. Otherwise,
+              shipping is ₹99.
             </p>
           </div>
 
@@ -96,14 +94,15 @@ export const Home: React.FC<{ onQuickView: (product: any) => void }> = ({ onQuic
             <Calendar className="w-6 h-6 text-neutral-300 mx-auto md:mx-0" />
             <div>
               <span className="text-4xl font-mono font-bold block text-neutral-100">
-                {stats.locations > 0 ? `${stats.locations} Physical` : '—'}
+                At home
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 mt-2 block">
-                Boutique Salon Lounges
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 mt-2 block">
+                Cash on delivery
               </span>
             </div>
             <p className="text-xs text-neutral-500 leading-relaxed">
-              Exquisite physical spaces for exclusive member fittings, concierge orders, and alterations.
+              Pay when your order reaches you. Follow each step of fulfillment
+              in your account.
             </p>
           </div>
 
@@ -111,31 +110,35 @@ export const Home: React.FC<{ onQuickView: (product: any) => void }> = ({ onQuic
             <Award className="w-6 h-6 text-purple-400 mx-auto md:mx-0 animate-pulse" />
             <div>
               <span className="text-4xl font-mono font-bold block bg-gradient-to-r from-purple-300 to-indigo-300 bg-clip-text text-transparent">
-                {stats.members > 0 ? `${stats.members.toLocaleString()}+` : '—'}
+                Your style
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 mt-2 block">
-                Secured VIP Members
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 mt-2 block">
+                Personal shopping assistant
               </span>
             </div>
             <p className="text-xs text-neutral-500 leading-relaxed">
-              A global registry of fashion collectors accessing seasonal curations and personal styling counsel.
+              Explore catalog recommendations for your occasion, favorite colors
+              and budget.
             </p>
           </div>
-
         </div>
       </section>
 
       {/* 4. Featured Collections Showcase */}
-      <section className="max-w-7xl mx-auto px-6 md:px-12 space-y-12" id="curation-showcase">
+      <section
+        className="max-w-7xl mx-auto px-6 md:px-12 space-y-12"
+        id="curation-showcase"
+      >
         <div className="text-center space-y-3">
-          <span className="text-[11px] font-mono text-indigo-500 dark:text-indigo-400 uppercase tracking-[0.3em] block font-semibold">
+          <span className="text-xs font-mono text-indigo-500 dark:text-indigo-400 uppercase tracking-[0.3em] block font-semibold">
             SALON PREVIEW
           </span>
           <h2 className="text-3xl md:text-5xl font-serif italic text-neutral-900 dark:text-white tracking-tight">
             The Core Curation
           </h2>
           <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-lg mx-auto leading-relaxed font-light">
-            Examine our signature seasonal garments. Experience perspective hover flips, detailing reviews, and modular dressing.
+            Examine our signature seasonal garments. Explore product details,
+            available sizes and customer reviews.
           </p>
         </div>
 
@@ -143,7 +146,11 @@ export const Home: React.FC<{ onQuickView: (product: any) => void }> = ({ onQuic
         <ProductGrid onQuickView={onQuickView} limit={4} />
 
         <div className="flex justify-center pt-6">
-          <Button variant="primary" size="lg" onClick={() => setActivePage('shop')}>
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={() => setActivePage("shop")}
+          >
             Examine Entire Salon
           </Button>
         </div>
@@ -160,23 +167,24 @@ export const Home: React.FC<{ onQuickView: (product: any) => void }> = ({ onQuic
           <div className="absolute bottom-[-30%] right-[-10%] w-[350px] h-[350px] rounded-full bg-purple-500/10 dark:bg-purple-500/15 filter blur-3xl pointer-events-none" />
 
           <div className="space-y-4 md:max-w-lg relative z-10">
-            <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/20 bg-indigo-500/5 text-indigo-400 text-[9px] font-mono uppercase tracking-[0.2em] w-fit font-semibold">
+            <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/20 bg-indigo-500/5 text-indigo-400 text-xs font-mono uppercase tracking-[0.2em] w-fit font-semibold">
               <Sparkles className="w-3 h-3 animate-pulse text-indigo-400" />
               Cognitive Companion
             </div>
             <h3 className="text-2xl md:text-4xl font-serif italic tracking-tight text-white">
-              Bespoke Styling Counsel, Available 24/7.
+              Discover your next look.
             </h3>
             <p className="text-xs md:text-sm text-neutral-400 leading-relaxed font-sans font-light">
-              Connect your preferences to our server-side fashion strategist. Receive custom-themed outfit combinations, historical fit tracing, and answers to high-fashion guidelines.
+              Connect your preferences to our server-side fashion strategist.
+              Receive recommendations based on your occasion, budget and the
+              available collection.
             </p>
           </div>
 
           <div className="flex-shrink-0 relative z-10 w-full md:w-auto">
             <button
               onClick={() => {
-                setActivePage('stylist');
-                showToast('AI Fashion Stylist online.', 'info');
+                setActivePage("stylist");
               }}
               className="w-full md:w-auto px-8 py-4 bg-white hover:bg-neutral-100 text-neutral-950 rounded-xl hover:rounded-[2rem] transition-all duration-500 text-xs font-mono font-bold uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer shadow-lg"
             >

@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React from "react";
+import { motion } from "motion/react";
 
 export const LoadingSpinner: React.FC = () => {
   return (
@@ -14,7 +14,7 @@ export const LoadingSpinner: React.FC = () => {
           }}
           transition={{
             duration: 2.5,
-            ease: 'easeInOut',
+            ease: "easeInOut",
             repeat: Infinity,
           }}
         />
@@ -29,7 +29,7 @@ export const LoadingSpinner: React.FC = () => {
           }}
           transition={{
             duration: 3,
-            ease: 'linear',
+            ease: "linear",
             repeat: Infinity,
           }}
         />
@@ -42,7 +42,7 @@ export const LoadingSpinner: React.FC = () => {
           }}
           transition={{
             duration: 1.5,
-            ease: 'easeInOut',
+            ease: "easeInOut",
             repeat: Infinity,
           }}
         />
@@ -50,7 +50,7 @@ export const LoadingSpinner: React.FC = () => {
       <motion.p
         className="text-xs font-mono tracking-[0.25em] uppercase text-neutral-400 dark:text-neutral-500"
         animate={{ opacity: [0.4, 1, 0.4] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
       >
         AuraStyle Curating
       </motion.p>

@@ -1,15 +1,15 @@
-import React from 'react';
-import { useStore } from '../../hooks/useStore';
-import { ArrowUpRight } from 'lucide-react';
+import React from "react";
+import { useStore } from "../../hooks/useStore";
+import { ArrowUpRight } from "lucide-react";
 
 export const Footer: React.FC = () => {
   const { setActivePage } = useStore();
 
   const links = [
-    { label: 'Salon', page: 'home' },
-    { label: 'Collections', page: 'shop' },
-    { label: 'Personal AI Stylist', page: 'stylist' },
-    { label: 'Favorites', page: 'wishlist' },
+    { label: "Salon", page: "home" },
+    { label: "Collections", page: "shop" },
+    { label: "Personal AI Stylist", page: "stylist" },
+    { label: "Favorites", page: "wishlist" },
   ];
 
   return (
@@ -25,7 +25,9 @@ export const Footer: React.FC = () => {
               AuraStyle
             </h3>
             <p className="text-xs text-neutral-400 dark:text-neutral-500 max-w-sm font-sans leading-relaxed">
-              Curating high-fashion collections through next-generation cognitive styling and immersive sensory motion. Experience true bespoke luxury online.
+              Curating high-fashion collections through next-generation
+              cognitive styling and immersive sensory motion. Experience true
+              bespoke luxury online.
             </p>
           </div>
 
@@ -49,28 +51,32 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Contact block */}
           <div className="space-y-4">
-            <h4 className="font-mono text-xs uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
-              Address & Contact
+            <h4 className="text-sm uppercase tracking-widest">
+              Your AuraStyle
             </h4>
-            <ul className="space-y-2 text-xs font-sans text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              <li>AuraStyle S.p.A.</li>
-              <li>Via della Spiga, 14, Milan</li>
-              <li className="pt-2 font-mono hover:text-neutral-950 dark:hover:text-white transition-colors">
-                concierge@aurastyle.com
-              </li>
-              <li className="font-mono">+39 02 8765 4321</li>
-            </ul>
+            <button
+              className="text-sm underline"
+              onClick={() => setActivePage("profile")}
+            >
+              Account & order tracking
+            </button>
+            <p className="text-sm text-neutral-500">
+              Delivery within India.
+              <br />
+              Cash on delivery.
+              <br />
+              Free shipping from ₹3,000.
+            </p>
           </div>
         </div>
 
         {/* Bottom copyright detail */}
         <div className="mt-16 md:mt-24 pt-8 border-t border-neutral-150 dark:border-neutral-900/60 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+          <p className="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
             © 2026 AuraStyle. All Rights Reserved.
           </p>
-          <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 flex items-center gap-1">
+          <p className="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 flex items-center gap-1">
             Bespoke Fashion Technology
           </p>
         </div>

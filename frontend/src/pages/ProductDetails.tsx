@@ -1,62 +1,87 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import { useStore } from '../hooks/useStore';
-import { getProducts } from '../services/productService';
-import { formatPrice } from '../utils/format';
-import { ImageCarousel } from '../components/Details/ImageCarousel';
-import { Product3DViewer } from '../components/Details/Product3DViewer';
-import { SpecsAccordion } from '../components/Details/SpecsAccordion';
-import { RelatedCarousel } from '../components/Details/RelatedCarousel';
-import { Button } from '../components/Common/Button';
-import { ShoppingBag, Heart, Star, Sparkles, HelpCircle } from 'lucide-react';
-import { Product } from '../types';
+import { errorMessage } from "../services/api";
+import { ErrorNotice } from "../components/Common/Commerce";
+import { Reviews } from "../components/Details/Reviews";
+import React, { useState, useEffect } from "react";
+import { motion } from "motion/react";
+import { useStore } from "../hooks/useStore";
+import { getProduct } from "../services/productService";
+import { formatPrice } from "../utils/format";
+import { ImageCarousel } from "../components/Details/ImageCarousel";
+import { SpecsAccordion } from "../components/Details/SpecsAccordion";
+import { RelatedCarousel } from "../components/Details/RelatedCarousel";
+import { Button } from "../components/Common/Button";
+import { ShoppingBag, Heart, Star, Sparkles, HelpCircle } from "lucide-react";
+import { Product } from "../types";
 
 export const ProductDetails: React.FC = () => {
-  const { activeProductId, addToCart, toggleWishlist, isWishlisted, showToast } = useStore();
+  const {
+    activeProductId,
+    addToCart,
+    toggleWishlist,
+    isWishlisted,
+    showToast,
+  } = useStore();
 
-const [products, setProducts] = useState<Product[]>([]);
-
-useEffect(() => {
-  const fetchProducts = async () => {
-    try {
-      const data = await getProducts();
-      setProducts(data);
-    } catch (error) {
-      console.error("Failed to fetch products:", error);
+  const [product, setProduct] = useState<Product | null>(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [selectedSize, setSelectedSize] = useState("");
+  const [selectedColor, setSelectedColor] = useState("");
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    setError("");
+    setProduct(null);
+    if (!activeProductId) {
+      setError("Product not found.");
+      setLoading(false);
+      return;
     }
-  };
-
-  fetchProducts();
-}, []);
-
-const product =
-  products.find((p) => p.id === activeProductId) ||
-  products[0];
-
-  const [selectedSize, setSelectedSize] = useState<string>('');
-  const [selectedColor, setSelectedColor] = useState<string>('');
-  const [activeTab, setActiveTab] = useState<'details' | '3d'>('details');
-
-  if (products.length === 0) {
-  return (
-    <div className="flex justify-center items-center h-screen">
-      Loading...
-    </div>
-  );
-  }
-
+    getProduct(activeProductId)
+      .then((p) => {
+        if (alive) {
+          setProduct(p);
+          setSelectedSize(p.sizes?.[0] || "");
+          setSelectedColor(p.colors?.[0]?.hex || "");
+        }
+      })
+      .catch((e) => {
+        if (alive) setError(errorMessage(e));
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [activeProductId]);
+  if (loading)
+    return (
+      <p role="status" className="py-24 text-center">
+        Loading product…
+      </p>
+    );
+  if (error || !product)
+    return (
+      <div className="max-w-3xl mx-auto py-16 px-5">
+        <ErrorNotice message={error || "Product not found."} />
+        <Button
+          className="mt-5"
+          onClick={() => useStore.getState().setActivePage("shop")}
+        >
+          Back to collections
+        </Button>
+      </div>
+    );
   const wishlisted = isWishlisted(product.id);
 
-  useEffect(() => {
-    // Reset selections on product change
-    setSelectedSize(product.sizes?.[0] || '');
-    setSelectedColor(product.colors?.[0]?.hex || '');
-    setActiveTab('details');
-  }, [product]);
-
   const handleAddToCart = () => {
-    addToCart(product, 1, selectedSize, selectedColor);
-    showToast(`${product.name} placed in your dressing room.`, 'success');
+    try {
+      addToCart(product, 1, selectedSize, selectedColor);
+      showToast("Added to your bag.");
+    } catch (e) {
+      showToast(errorMessage(e), "error");
+    }
   };
 
   const handleWishlistClick = () => {
@@ -65,59 +90,23 @@ const product =
       wishlisted
         ? `${product.name} removed from favorites.`
         : `${product.name} added to favorites.`,
-      'success'
+      "success",
     );
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20 space-y-16" id="product-details-page">
-      
+    <div
+      className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20 space-y-16"
+      id="product-details-page"
+    >
       {/* 2-Column Specs Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        
-        {/* LEFT COLUMN: Gallery OR 3D WebGL Configurator (Responsive Tabs) */}
-        <div className="lg:col-span-7 space-y-6">
-          
-          {/* Swapper Tabs */}
-          <div className="flex border-b border-neutral-150 dark:border-neutral-900 pb-2 gap-6">
-            <button
-              onClick={() => setActiveTab('details')}
-              className={`pb-2 text-xs font-mono tracking-widest uppercase cursor-pointer outline-none transition-all ${
-                activeTab === 'details'
-                  ? 'text-neutral-900 dark:text-white border-b-2 border-neutral-900 dark:border-white font-semibold'
-                  : 'text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
-              }`}
-            >
-              Photographic Studio
-            </button>
-            
-            {product.is3DAvailable && (
-              <button
-                onClick={() => setActiveTab('3d')}
-                className={`pb-2 text-xs font-mono tracking-widest uppercase cursor-pointer outline-none transition-all flex items-center gap-1.5 ${
-                  activeTab === '3d'
-                    ? 'text-neutral-900 dark:text-white border-b-2 border-neutral-900 dark:border-white font-semibold'
-                    : 'text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
-                }`}
-              >
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400 animate-pulse" />
-                Interactive 3D Configurator
-              </button>
-            )}
-          </div>
-
-          <div className="relative">
-            {activeTab === 'details' ? (
-              <ImageCarousel images={product.images} />
-            ) : (
-              <Product3DViewer product={product} />
-            )}
-          </div>
+        <div className="lg:col-span-7">
+          <ImageCarousel key={product.id} images={product.images} />
         </div>
 
         {/* RIGHT COLUMN: Buying specifications & Accordions */}
         <div className="lg:col-span-5 space-y-8">
-          
           {/* Main info block */}
           <div className="space-y-4">
             <div className="space-y-1.5">
@@ -133,7 +122,7 @@ const product =
               <span className="text-2xl font-mono text-neutral-900 dark:text-white font-bold">
                 {formatPrice(product.price)}
               </span>
-              
+
               <div className="flex items-center gap-1.5">
                 <div className="flex items-center">
                   {Array.from({ length: 5 }).map((_, i) => (
@@ -141,14 +130,14 @@ const product =
                       key={i}
                       className={`w-3.5 h-3.5 ${
                         i < Math.floor(product.rating)
-                          ? 'text-indigo-500 fill-indigo-500'
-                          : 'text-neutral-200 dark:text-neutral-850'
+                          ? "text-indigo-500 fill-indigo-500"
+                          : "text-neutral-200 dark:text-neutral-850"
                       }`}
                     />
                   ))}
                 </div>
                 <span className="text-xs font-mono text-neutral-500">
-                  {product.rating} ({product.reviewCount} concierge records)
+                  {product.rating} ({product.reviewCount} reviews)
                 </span>
               </div>
             </div>
@@ -162,12 +151,8 @@ const product =
           {product.sizes && (
             <div className="space-y-3">
               <div className="flex justify-between items-baseline">
-                <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
+                <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest">
                   Select Size Selection
-                </span>
-                <span className="text-[10px] font-mono text-neutral-500 hover:text-white transition-colors cursor-pointer underline flex items-center gap-1">
-                  <HelpCircle className="w-3 h-3" />
-                  Sizing Guide
                 </span>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -177,8 +162,8 @@ const product =
                     onClick={() => setSelectedSize(s)}
                     className={`px-4.5 py-2.5 border rounded-xl text-xs font-mono transition-all cursor-pointer ${
                       selectedSize === s
-                        ? 'bg-neutral-950 text-white border-transparent dark:bg-white dark:text-neutral-950 shadow-md font-bold'
-                        : 'border-neutral-200 text-neutral-600 dark:border-neutral-850 dark:text-neutral-450 hover:border-neutral-400 dark:hover:border-neutral-500 bg-white/20 dark:bg-transparent'
+                        ? "bg-neutral-950 text-white border-transparent dark:bg-white dark:text-neutral-950 shadow-md font-bold"
+                        : "border-neutral-200 text-neutral-600 dark:border-neutral-850 dark:text-neutral-450 hover:border-neutral-400 dark:hover:border-neutral-500 bg-white/20 dark:bg-transparent"
                     }`}
                   >
                     {s}
@@ -191,7 +176,7 @@ const product =
           {/* Color Finish Selection */}
           {product.colors && (
             <div className="space-y-3">
-              <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest block">
+              <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest block">
                 Select Premium Finish
               </span>
               <div className="flex gap-3">
@@ -201,14 +186,16 @@ const product =
                     onClick={() => setSelectedColor(c.hex)}
                     className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all cursor-pointer relative ${
                       selectedColor === c.hex
-                        ? 'border-neutral-950 dark:border-white ring-2 ring-indigo-500/40 shadow'
-                        : 'border-neutral-200 dark:border-neutral-850'
+                        ? "border-neutral-950 dark:border-white ring-2 ring-indigo-500/40 shadow"
+                        : "border-neutral-200 dark:border-neutral-850"
                     }`}
                     style={{ backgroundColor: c.hex }}
                     title={c.name}
                   >
                     {selectedColor === c.hex && (
-                      <span className={`w-1.5 h-1.5 rounded-full ${c.hex === '#F5F5DC' || c.hex === '#F3E5AB' ? 'bg-neutral-900' : 'bg-white'}`} />
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${c.hex === "#F5F5DC" || c.hex === "#F3E5AB" ? "bg-neutral-900" : "bg-white"}`}
+                      />
                     )}
                   </button>
                 ))}
@@ -223,34 +210,36 @@ const product =
               className="flex-1"
               size="lg"
               glow
+              disabled={product.stock <= 0}
               onClick={handleAddToCart}
             >
               <ShoppingBag className="w-4.5 h-4.5 mr-2" />
-              Add to Dressing Room
+              {product.stock > 0 ? "Add to bag" : "Out of stock"}
             </Button>
 
             <button
               onClick={handleWishlistClick}
               className={`p-4 rounded-xl border flex items-center justify-center cursor-pointer transition-all ${
                 wishlisted
-                  ? 'bg-rose-500/10 border-rose-500/20 text-rose-500'
-                  : 'bg-white border-neutral-200 text-neutral-600 hover:text-rose-500 hover:bg-rose-500/10 dark:bg-transparent dark:border-neutral-850 dark:text-neutral-400 dark:hover:bg-rose-500/10'
+                  ? "bg-rose-500/10 border-rose-500/20 text-rose-500"
+                  : "bg-white border-neutral-200 text-neutral-600 hover:text-rose-500 hover:bg-rose-500/10 dark:bg-transparent dark:border-neutral-850 dark:text-neutral-400 dark:hover:bg-rose-500/10"
               }`}
               aria-label="Add to Wishlist"
             >
-              <Heart className={`w-5 h-5 ${wishlisted ? 'fill-current' : ''}`} />
+              <Heart
+                className={`w-5 h-5 ${wishlisted ? "fill-current" : ""}`}
+              />
             </button>
           </div>
 
           {/* Collapsible specifications accordion */}
-          <SpecsAccordion />
-
+          <SpecsAccordion details={product.details} />
         </div>
       </div>
 
       {/* Related Products horizontal block */}
+      <Reviews productId={product.id} />
       <RelatedCarousel currentProduct={product} />
-
     </div>
   );
 };

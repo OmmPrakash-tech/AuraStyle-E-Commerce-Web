@@ -1,18 +1,8 @@
-import os
+from pathlib import Path
 import sys
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from build_index import main
 
-from app import app
-from models import Product
-from services.image_service import index_product
-
-with app.app_context():
-    products = Product.query.all()
-
-    print(f"Found {len(products)} products")
-
-    for product in products:
-        index_product(product)
-
-    print("Finished building FAISS index.")
+if __name__ == "__main__":
+    main()

@@ -1,103 +1,427 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { useStore } from '../hooks/useStore';
-import { formatPrice } from '../utils/format';
-import { TrendingUp, BarChart3, Users, LayoutList, Server, Compass, MapPin } from 'lucide-react';
-
-export const Admin: React.FC = () => {
-  const stats = [
-    { label: 'Couture Valuation', value: '$1,284,500', icon: <TrendingUp className="w-5 h-5 text-emerald-500" />, desc: '+14% quarterly increase' },
-    { label: 'Active Styling Queues', value: '42 client patterns', icon: <Compass className="w-5 h-5 text-amber-500 animate-pulse" />, desc: 'Average queue latency: 2s' },
-    { label: 'Private VIP Registry', value: '1,420 members', icon: <Users className="w-5 h-5 text-neutral-400" />, desc: 'Exclusive couture elite Tier' },
-  ];
-
-  const inventory = [
-    { item: 'Architectural Wool Overcoat', stock: '24 units available', studio: 'Florence Atelier', limitCode: 'LTD-001' },
-    { item: 'Monolith Chronograph No. 8', stock: '4 units available', studio: 'Kobe Workshop', limitCode: 'LTD-008' },
-    { item: 'Bespoke Gray Linen Suit', stock: '12 units available', studio: 'Paris Studio', limitCode: 'LTD-003' },
-    { item: 'Liquid Silk Slip Gown', stock: '8 units available', studio: 'Florence Atelier', limitCode: 'LTD-011' },
-  ];
-
+import React, { useEffect, useState, useRef } from "react";
+import api, { errorMessage } from "../services/api";
+import { useAuth } from "../hooks/useAuth";
+import { useStore } from "../hooks/useStore";
+import { AccountGate } from "./Profile";
+import { Product, Order, User } from "../types";
+import { Button } from "../components/Common/Button";
+import { Field, ErrorNotice, OrderCard } from "../components/Common/Commerce";
+import { formatPrice } from "../utils/format";
+const blank = {
+  name: "",
+  brand: "AuraStyle",
+  category: "Apparel",
+  price: 0,
+  stock: 0,
+  description: "",
+  images: [],
+  sizes: [],
+  colors: [],
+  details: [],
+  active: true,
+} as Partial<Product>;
+function ProductEditor({
+  product,
+  onSaved,
+  onCancel,
+}: {
+  product: Partial<Product>;
+  onSaved: () => void;
+  onCancel: () => void;
+}) {
+  const [value, setValue] = useState(product),
+    [images, setImages] = useState((product.images || []).join("\n")),
+    [sizes, setSizes] = useState((product.sizes || []).join(", ")),
+    [colors, setColors] = useState(
+      (product.colors || []).map((c) => c.name + ":" + c.hex).join(", "),
+    ),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(false);
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      const data = {
+        ...value,
+        images: images
+          .split("\n")
+          .map((v) => v.trim())
+          .filter(Boolean),
+        sizes: sizes
+          .split(",")
+          .map((v) => v.trim())
+          .filter(Boolean),
+        colors: colors
+          .split(",")
+          .filter((v) => v.trim())
+          .map((v) => {
+            const [name, hex] = v.trim().split(":");
+            return { name: name.trim(), hex: hex?.trim() };
+          }),
+      };
+      await api.request({
+        method: product.id ? "put" : "post",
+        url: product.id ? `/products/${product.id}` : "/products",
+        data,
+      });
+      onSaved();
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function upload(file?: File) {
+    if (!file) return;
+    setBusy(true);
+    try {
+      const data = new FormData();
+      data.append("image", file);
+      const r = await api.post("/uploads", data);
+      setImages((i) => (i ? i + "\n" : "") + r.data.url);
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  }
   return (
-    <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20 space-y-12 select-none" id="admin-page">
-      
-      {/* Page Header */}
-      <div className="text-center md:text-left space-y-3 pb-8 border-b border-neutral-150 dark:border-neutral-900/60">
-        <span className="text-[10px] font-mono text-amber-500 uppercase tracking-[0.25em] block">
-          SALON MANAGEMENT CONSOLE
-        </span>
-        <h1 className="text-4xl md:text-6xl font-sans font-medium text-neutral-900 dark:text-white tracking-tight leading-none">
-          Atelier Board
-        </h1>
-        <p className="text-xs sm:text-sm text-neutral-400 dark:text-neutral-500 max-w-xl leading-relaxed">
-          Monitor limited inventory runs, review real-time client styling engagement metrics, and verify workshop outputs across global ateliers.
-        </p>
-      </div>
-
-      {/* KPI Cards Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {stats.map((item, idx) => (
-          <motion.div
-            key={item.label}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
-            className="border border-neutral-150 dark:border-neutral-900 rounded-2xl p-6 bg-white/40 dark:bg-neutral-950/20 backdrop-blur-md flex flex-col justify-between h-40"
-          >
-            <div className="flex justify-between items-start">
-              <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
-                {item.label}
-              </span>
-              <div className="p-2 bg-neutral-100 dark:bg-neutral-900 rounded-lg">{item.icon}</div>
-            </div>
-            <div>
-              <span className="text-2xl md:text-3xl font-mono font-bold text-neutral-900 dark:text-white block mt-2">
-                {item.value}
-              </span>
-              <span className="text-[10px] text-neutral-500 block mt-1">
-                {item.desc}
-              </span>
-            </div>
-          </motion.div>
+    <form onSubmit={submit} className="aura-panel space-y-5">
+      <h2 className="text-2xl font-serif">
+        {product.id ? "Edit product" : "Add product"}
+      </h2>
+      <ErrorNotice message={error} />
+      <div className="grid sm:grid-cols-2 gap-4">
+        {(["name", "brand", "category"] as const).map((k) => (
+          <Field
+            key={k}
+            label={k[0].toUpperCase() + k.slice(1)}
+            value={value[k] || ""}
+            required
+            maxLength={k === "name" ? 200 : 100}
+            onChange={(e) => setValue({ ...value, [k]: e.target.value })}
+          />
         ))}
+        <Field
+          label="Price (INR)"
+          type="number"
+          min={0}
+          max={99999999}
+          step="0.01"
+          value={value.price}
+          required
+          onChange={(e) =>
+            setValue({ ...value, price: Number(e.target.value) })
+          }
+        />
+        <Field
+          label="Available stock (all variants)"
+          type="number"
+          min={0}
+          step="1"
+          max={100000}
+          value={value.stock}
+          required
+          onChange={(e) =>
+            setValue({ ...value, stock: Number(e.target.value) })
+          }
+        />
+        <Field
+          label="Sizes (comma separated)"
+          value={sizes}
+          onChange={(e) => setSizes(e.target.value)}
+        />
+        <Field
+          label="Colors (name:#hex, comma separated)"
+          value={colors}
+          onChange={(e) => setColors(e.target.value)}
+        />
       </div>
-
-      {/* Inventory & Atelier Allocation Table */}
-      <div className="border border-neutral-150 dark:border-neutral-900 rounded-2xl p-6 md:p-8 bg-white/40 dark:bg-neutral-950/20 backdrop-blur-md">
-        <div className="flex items-center gap-2 mb-6 border-b border-neutral-150 dark:border-neutral-900 pb-3">
-          <LayoutList className="w-4 h-4 text-neutral-400" />
-          <h3 className="text-sm font-sans font-medium uppercase tracking-widest text-neutral-850 dark:text-neutral-200">
-            Limited Curation Allocations
-          </h3>
+      <label className="block space-y-2">
+        Description
+        <textarea
+          className="aura-input"
+          rows={4}
+          maxLength={5000}
+          value={value.description || ""}
+          required
+          onChange={(e) => setValue({ ...value, description: e.target.value })}
+        />
+      </label>
+      <label className="block space-y-2">
+        Images (one HTTPS URL or uploaded path per line)
+        <textarea
+          className="aura-input"
+          rows={3}
+          value={images}
+          required
+          onChange={(e) => setImages(e.target.value)}
+        />
+      </label>
+      <Field
+        label="Upload product image"
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        disabled={busy}
+        onChange={(e) => upload(e.target.files?.[0])}
+      />
+      <label className="flex items-center gap-2">
+        <input
+          type="checkbox"
+          checked={value.active}
+          onChange={(e) => setValue({ ...value, active: e.target.checked })}
+        />
+        Visible in storefront
+      </label>
+      <div className="flex gap-3">
+        <Button type="submit" disabled={busy}>
+          {busy ? "Saving…" : "Save product"}
+        </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          disabled={busy}
+          onClick={onCancel}
+        >
+          Cancel
+        </Button>
+      </div>
+    </form>
+  );
+}
+function Board() {
+  const user = useAuth((s) => s.user);
+  const [tab, setTab] = useState("products"),
+    [page, setPage] = useState(1),
+    [pages, setPages] = useState(1),
+    [rows, setRows] = useState<any[]>([]),
+    [stats, setStats] = useState<any>(null),
+    [edit, setEdit] = useState<Partial<Product> | null>(null),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(false);
+  const showToast = useStore((s) => s.showToast);
+  const requestId = useRef(0);
+  async function load() {
+    const id = ++requestId.current;
+    setBusy(true);
+    setError("");
+    try {
+      const [data, dashboard] = await Promise.all([
+        api.get("/admin/" + tab, { params: { page } }),
+        api.get("/admin/dashboard"),
+      ]);
+      if (id !== requestId.current) return;
+      setRows(data.data.items);
+      setPages(data.data.pages);
+      setStats(dashboard.data);
+    } catch (e) {
+      if (id === requestId.current) setError(errorMessage(e));
+    } finally {
+      if (id === requestId.current) setBusy(false);
+    }
+  }
+  useEffect(() => {
+    if (user?.role === "admin") load();
+  }, [tab, page, user?.role]);
+  async function action(url: string, data?: any, method = "patch") {
+    setBusy(true);
+    setError("");
+    try {
+      await api.request({ url, data, method });
+      await load();
+      showToast("Store updated.");
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (user?.role !== "admin")
+    return <ErrorNotice message="Administrator access required." />;
+  const transitions: Record<string, string[]> = {
+    placed: ["processing", "cancelled"],
+    processing: ["shipped", "cancelled"],
+    shipped: ["delivered"],
+    delivered: [],
+    cancelled: [],
+  };
+  return (
+    <div className="space-y-8">
+      <h1 className="text-4xl font-serif italic">Atelier Board</h1>
+      {stats && (
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+          {[
+            ["Delivered revenue", formatPrice(stats.revenue)],
+            ["Orders", stats.orders],
+            ["Customers", stats.users],
+            ["Active products", stats.products],
+            ["Low stock", stats.lowStock],
+          ].map(([label, value]) => (
+            <div className="aura-panel" key={label}>
+              <p className="text-sm text-neutral-500">{label}</p>
+              <p className="text-2xl mt-2">{value}</p>
+            </div>
+          ))}
         </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-neutral-200 dark:border-neutral-900 text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
-                <th className="pb-3 font-semibold">Garment Spec</th>
-                <th className="pb-3 font-semibold">Registry Code</th>
-                <th className="pb-3 font-semibold">Bespoke Studio</th>
-                <th className="pb-3 font-semibold text-right">Curation Stock</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
-              {inventory.map((row) => (
-                <tr key={row.item} className="text-xs text-neutral-600 dark:text-neutral-400 font-sans hover:bg-neutral-50/50 dark:hover:bg-neutral-900/10">
-                  <td className="py-4 font-medium text-neutral-900 dark:text-neutral-200">{row.item}</td>
-                  <td className="py-4 font-mono">{row.limitCode}</td>
-                  <td className="py-4 flex items-center gap-1.5 text-neutral-500">
-                    <MapPin className="w-3.5 h-3.5 text-neutral-400" />
-                    {row.studio}
-                  </td>
-                  <td className="py-4 text-right font-mono font-medium text-neutral-900 dark:text-white">{row.stock}</td>
-                </tr>
+      )}
+      <div className="flex flex-wrap gap-3">
+        {["products", "orders", "users"].map((t) => (
+          <Button
+            key={t}
+            variant={tab === t ? "primary" : "secondary"}
+            onClick={() => {
+              if (t === tab && page === 1) return;
+              requestId.current++;
+              setRows([]);
+              setTab(t);
+              setPage(1);
+              setEdit(null);
+            }}
+          >
+            {t}
+          </Button>
+        ))}
+        <Button variant="secondary" disabled={busy} onClick={load}>
+          Refresh
+        </Button>
+        {tab === "products" && (
+          <Button onClick={() => setEdit({ ...blank })}>Add product</Button>
+        )}
+      </div>
+      <ErrorNotice message={error} />
+      {edit && (
+        <ProductEditor
+          key={edit.id || "new"}
+          product={edit}
+          onSaved={() => {
+            setEdit(null);
+            load();
+            showToast("Product saved.");
+          }}
+          onCancel={() => setEdit(null)}
+        />
+      )}{" "}
+      {busy && <p role="status">Loading store records…</p>}
+      {!busy && rows.length === 0 && (
+        <p className="aura-panel">No {tab} yet.</p>
+      )}
+      {tab === "products" && (
+        <div className="space-y-3">
+          {rows.map((p: Product) => (
+            <article
+              key={p.id}
+              className="aura-panel flex flex-wrap items-center justify-between gap-4"
+            >
+              <div>
+                <h2 className="font-medium">{p.name}</h2>
+                <p className="text-sm text-neutral-500">
+                  {p.category} · {formatPrice(p.price)} · Stock {p.stock} ·{" "}
+                  {p.active ? "Visible" : "Archived"}
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <Button size="sm" onClick={() => setEdit(p)}>
+                  Edit
+                </Button>
+                {p.active && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    disabled={busy}
+                    onClick={() => {
+                      if (
+                        window.confirm(
+                          `Archive ${p.name}? Existing orders will be retained.`,
+                        )
+                      )
+                        action("/products/" + p.id, undefined, "delete");
+                    }}
+                  >
+                    Archive
+                  </Button>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+      {tab === "orders" &&
+        rows.map((o: Order) => (
+          <div key={o.id} className="space-y-3">
+            <OrderCard order={o} />
+            <div className="flex flex-wrap gap-3">
+              {transitions[o.status]?.map((s) => (
+                <Button
+                  size="sm"
+                  key={s}
+                  disabled={busy}
+                  onClick={() => {
+                    if (
+                      s !== "cancelled" ||
+                      window.confirm("Cancel this order and restore its stock?")
+                    )
+                      action("/admin/orders/" + o.id, { status: s });
+                  }}
+                >
+                  {s === "cancelled" ? "Cancel order" : "Mark " + s}
+                </Button>
               ))}
-            </tbody>
-          </table>
+            </div>
+          </div>
+        ))}
+      {tab === "users" &&
+        rows.map((u: User) => (
+          <article
+            key={u.id}
+            className="aura-panel flex flex-wrap gap-4 justify-between"
+          >
+            <div>
+              <h2>{u.name}</h2>
+              <p className="text-sm break-all">
+                {u.email} · {u.role} · {u.active ? "Active" : "Disabled"}
+              </p>
+            </div>
+            {u.role !== "admin" && (
+              <Button
+                disabled={busy}
+                size="sm"
+                variant="secondary"
+                onClick={() =>
+                  action("/admin/users/" + u.id, { active: !u.active })
+                }
+              >
+                {u.active ? "Disable account" : "Enable account"}
+              </Button>
+            )}
+          </article>
+        ))}
+      {pages > 1 && (
+        <div className="flex gap-4">
+          <Button
+            disabled={page <= 1 || busy}
+            onClick={() => setPage(page - 1)}
+          >
+            Previous
+          </Button>
+          <span>
+            {page} / {pages}
+          </span>
+          <Button
+            disabled={page >= pages || busy}
+            onClick={() => setPage(page + 1)}
+          >
+            Next
+          </Button>
         </div>
-      </div>
-
+      )}
     </div>
   );
-};
+}
+export const Admin = () => (
+  <div className="max-w-7xl mx-auto px-5 py-12">
+    <AccountGate>
+      <Board />
+    </AccountGate>
+  </div>
+);

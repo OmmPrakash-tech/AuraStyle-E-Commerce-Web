@@ -1,27 +1,34 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Product } from '../../types';
-import { useStore } from '../../hooks/useStore';
-import { formatPrice } from '../../utils/format';
-import { X, ShoppingBag, ArrowRight, Check, Star } from 'lucide-react';
-import { cn } from '../../utils/cn';
-import { Button } from '../Common/Button';
+import { useDialog } from "../../hooks/useDialog";
+import { errorMessage } from "../../services/api";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Product } from "../../types";
+import { useStore } from "../../hooks/useStore";
+import { formatPrice } from "../../utils/format";
+import { X, ShoppingBag, ArrowRight, Check, Star } from "lucide-react";
+import { cn } from "../../utils/cn";
+import { Button } from "../Common/Button";
 
 interface QuickViewModalProps {
   product: Product | null;
   onClose: () => void;
 }
 
-export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose }) => {
-  const { addToCart, showToast, setActivePage, setActiveProductId } = useStore();
-  const [selectedSize, setSelectedSize] = useState<string>('');
-  const [selectedColor, setSelectedColor] = useState<string>('');
-  const [activeImg, setActiveImg] = useState<string>('');
+export const QuickViewModal: React.FC<QuickViewModalProps> = ({
+  product,
+  onClose,
+}) => {
+  const dialogRef = useDialog(!!product, onClose);
+  const { addToCart, showToast, setActivePage, setActiveProductId } =
+    useStore();
+  const [selectedSize, setSelectedSize] = useState<string>("");
+  const [selectedColor, setSelectedColor] = useState<string>("");
+  const [activeImg, setActiveImg] = useState<string>("");
 
   React.useEffect(() => {
     if (product) {
-      setSelectedSize(product.sizes?.[0] || '');
-      setSelectedColor(product.colors?.[0]?.hex || '');
+      setSelectedSize(product.sizes?.[0] || "");
+      setSelectedColor(product.colors?.[0]?.hex || "");
       setActiveImg(product.images[0]);
     }
   }, [product]);
@@ -29,14 +36,18 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
   if (!product) return null;
 
   const handleAddToCart = () => {
-    addToCart(product, 1, selectedSize, selectedColor);
-    showToast(`${product.name} placed in your dressing room.`, 'success');
-    onClose();
+    try {
+      addToCart(product, 1, selectedSize, selectedColor);
+      showToast("Added to your bag.");
+      onClose();
+    } catch (e) {
+      showToast(errorMessage(e), "error");
+    }
   };
 
   const handleExamineFullDetails = () => {
     setActiveProductId(product.id);
-    setActivePage('details');
+    setActivePage("details");
     onClose();
   };
 
@@ -49,6 +60,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          aria-label="Close dialog"
           className="fixed inset-0 bg-neutral-950/60 backdrop-blur-md"
         />
 
@@ -57,13 +69,18 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
           initial={{ opacity: 0, y: 50, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 50, scale: 0.95 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-          className="relative w-full max-w-4xl bg-white/95 dark:bg-neutral-950/95 border border-neutral-150 dark:border-neutral-900 rounded-3xl overflow-hidden shadow-2xl backdrop-blur-xl flex flex-col md:flex-row z-10 max-h-[90vh] md:max-h-none"
+          transition={{ type: "spring", damping: 25, stiffness: 220 }}
+          className="relative w-full max-w-4xl bg-white/95 dark:bg-neutral-950/95 border border-neutral-150 dark:border-neutral-900 rounded-3xl overflow-hidden shadow-2xl backdrop-blur-xl flex flex-col md:flex-row z-10 max-h-[90vh] overflow-y-auto"
           id="quickview-modal"
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Product quick view"
         >
           {/* Close button */}
           <button
             onClick={onClose}
+            aria-label="Close dialog"
             className="absolute top-5 right-5 p-2 rounded-full border border-neutral-200 dark:border-neutral-800 text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors z-20"
           >
             <X className="w-4 h-4" />
@@ -88,10 +105,10 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
                     key={img}
                     onClick={() => setActiveImg(img)}
                     className={cn(
-                      'w-14 h-16 rounded-lg overflow-hidden border cursor-pointer flex-shrink-0 transition-all duration-300',
+                      "w-14 h-16 rounded-lg overflow-hidden border cursor-pointer flex-shrink-0 transition-all duration-300",
                       activeImg === img
-                        ? 'border-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.25)]'
-                        : 'border-neutral-200 dark:border-neutral-800'
+                        ? "border-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.25)]"
+                        : "border-neutral-200 dark:border-neutral-800",
                     )}
                   >
                     <img
@@ -108,17 +125,16 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
 
           {/* Right: Specifications & Curating details */}
           <div className="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between overflow-y-auto max-h-[50vh] md:max-h-[80vh]">
-            
             <div className="space-y-6">
               {/* Product title headers */}
               <div className="space-y-1.5">
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">
+                <span className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400">
                   {product.brand}
                 </span>
                 <h2 className="text-xl md:text-2xl font-sans font-medium text-neutral-900 dark:text-white leading-tight">
                   {product.name}
                 </h2>
-                
+
                 <div className="flex items-center gap-4 pt-1">
                   <span className="text-lg font-mono font-medium text-neutral-900 dark:text-white">
                     {formatPrice(product.price)}
@@ -140,7 +156,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
               {/* Sizes swatches */}
               {product.sizes && (
                 <div className="space-y-2.5">
-                  <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest block">
+                  <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest block">
                     Select Garment Size
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -149,10 +165,10 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
                         key={s}
                         onClick={() => setSelectedSize(s)}
                         className={cn(
-                          'px-4 py-2 border rounded-xl text-xs font-mono transition-all duration-300 cursor-pointer',
+                          "px-4 py-2 border rounded-xl text-xs font-mono transition-all duration-300 cursor-pointer",
                           selectedSize === s
-                            ? 'bg-neutral-900 text-white border-transparent dark:bg-white dark:text-neutral-950 shadow-md font-bold'
-                            : 'border-neutral-200 text-neutral-600 dark:border-neutral-800 dark:text-neutral-400 hover:border-neutral-450 dark:hover:border-neutral-550'
+                            ? "bg-neutral-900 text-white border-transparent dark:bg-white dark:text-neutral-950 shadow-md font-bold"
+                            : "border-neutral-200 text-neutral-600 dark:border-neutral-800 dark:text-neutral-400 hover:border-neutral-450 dark:hover:border-neutral-550",
                         )}
                       >
                         {s}
@@ -165,7 +181,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
               {/* Colors swatches */}
               {product.colors && (
                 <div className="space-y-2.5">
-                  <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest block">
+                  <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest block">
                     Choose Premium Finish
                   </span>
                   <div className="flex gap-3">
@@ -174,16 +190,23 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
                         key={c.name}
                         onClick={() => setSelectedColor(c.hex)}
                         className={cn(
-                          'w-7 h-7 rounded-full border flex items-center justify-center transition-all duration-300 cursor-pointer relative',
+                          "w-7 h-7 rounded-full border flex items-center justify-center transition-all duration-300 cursor-pointer relative",
                           selectedColor === c.hex
-                            ? 'border-neutral-900 dark:border-white ring-2 ring-amber-500/30'
-                            : 'border-neutral-200 dark:border-neutral-800'
+                            ? "border-neutral-900 dark:border-white ring-2 ring-amber-500/30"
+                            : "border-neutral-200 dark:border-neutral-800",
                         )}
                         style={{ backgroundColor: c.hex }}
                         title={c.name}
                       >
                         {selectedColor === c.hex && (
-                          <Check className={cn('w-3.5 h-3.5', c.hex === '#F5F5DC' || c.hex === '#F3E5AB' ? 'text-neutral-950' : 'text-white')} />
+                          <Check
+                            className={cn(
+                              "w-3.5 h-3.5",
+                              c.hex === "#F5F5DC" || c.hex === "#F3E5AB"
+                                ? "text-neutral-950"
+                                : "text-white",
+                            )}
+                          />
                         )}
                       </button>
                     ))}
@@ -197,12 +220,13 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
               <Button
                 variant="primary"
                 className="w-full"
+                disabled={product.stock <= 0}
                 onClick={handleAddToCart}
               >
                 <ShoppingBag className="w-4 h-4 mr-2" />
-                Add to Dressing Room
+                {product.stock > 0 ? "Add to bag" : "Out of stock"}
               </Button>
-              
+
               <button
                 onClick={handleExamineFullDetails}
                 className="w-full py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-all text-xs font-mono uppercase tracking-widest flex items-center justify-center gap-1.5 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-900"
@@ -211,7 +235,6 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
-
           </div>
         </motion.div>
       </div>

@@ -1,7 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export function useMouseTracker() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0, percentageX: 0, percentageY: 0 });
+  const [mousePosition, setMousePosition] = useState({
+    x: 0,
+    y: 0,
+    percentageX: 0,
+    percentageY: 0,
+  });
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -14,9 +19,9 @@ export function useMouseTracker() {
       setMousePosition({ x, y, percentageX, percentageY });
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove);
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
 

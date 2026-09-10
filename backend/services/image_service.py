@@ -1,21 +1,17 @@
-from services.clip_service import get_image_embedding
-from services.vector_service import VectorDatabase
-
-vector_db = VectorDatabase()
+from pathlib import Path
 
 
 def index_product(product):
-    """
-    Generate embedding for a product image
-    and add it to the FAISS index.
-    """
+    from services.clip_service import get_image_embedding
+    from services.vector_service import VectorDatabase
 
-    if not product.image_path:
-        print(f"Product {product.id} has no image.")
-        return
-
-    embedding = get_image_embedding(product.image_path)
-
-    vector_db.add_embedding(product.id, embedding)
-
-    print(f"Indexed Product {product.id}: {product.name}")
+    value = product.image_path
+    if not value or value.startswith("http"):
+        return False
+    path = Path(__file__).resolve().parents[1] / value.lstrip("/")
+    if not path.is_file():
+        return False
+    index = VectorDatabase()
+    index.add_embedding(product.id, get_image_embedding(str(path)))
+    index.save()
+    return True

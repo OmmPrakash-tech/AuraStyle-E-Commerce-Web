@@ -1,0 +1,777 @@
+[
+  {
+    "catalog_key": "aurastyle-sample-001",
+    "name": "Midnight Cotton Oxford Shirt",
+    "brand": "AuraStyle",
+    "category": "Shirts",
+    "price": 1299,
+    "stock": 32,
+    "color": "black",
+    "material": "Cotton",
+    "season": "All season",
+    "description": "A clean button-down for college, office days and casual evenings. Pair with straight-leg denim or relaxed chinos.",
+    "images": [
+      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#171717"
+      }
+    ],
+    "details": [
+      "Material: Cotton",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-002",
+    "name": "Coastal Linen Shirt",
+    "brand": "AuraStyle",
+    "category": "Shirts",
+    "price": 1599,
+    "stock": 26,
+    "color": "ivory",
+    "material": "Linen blend",
+    "season": "Summer",
+    "description": "An airy, relaxed shirt for warm afternoons and weekend travel. The open collar layers easily over a plain tee.",
+    "images": [
+      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Ivory",
+        "hex": "#eee8d5"
+      }
+    ],
+    "details": [
+      "Material: Linen blend",
+      "Season: Summer",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-003",
+    "name": "Sage Weekend Shirt",
+    "brand": "AuraStyle",
+    "category": "Shirts",
+    "price": 1399,
+    "stock": 22,
+    "color": "green",
+    "material": "Cotton",
+    "season": "Summer",
+    "description": "A soft everyday shirt in a versatile earthy shade. Wear loose with denim or tuck into tailored trousers.",
+    "images": [
+      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Green",
+        "hex": "#899b7b"
+      }
+    ],
+    "details": [
+      "Material: Cotton",
+      "Season: Summer",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-004",
+    "name": "Essential Crew Neck Tee",
+    "brand": "AuraStyle",
+    "category": "T-Shirts",
+    "price": 599,
+    "stock": 60,
+    "color": "white",
+    "material": "Cotton jersey",
+    "season": "All season",
+    "description": "A breathable crew-neck base layer with a comfortable regular fit for everyday outfits.",
+    "images": [
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#fafafa"
+      }
+    ],
+    "details": [
+      "Material: Cotton jersey",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-005",
+    "name": "After Hours Oversized Tee",
+    "brand": "AuraStyle",
+    "category": "T-Shirts",
+    "price": 799,
+    "stock": 40,
+    "color": "black",
+    "material": "Cotton jersey",
+    "season": "All season",
+    "description": "A roomy casual tee for campus days and off-duty evenings. Style with denim and your favourite sneakers.",
+    "images": [
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#161616"
+      }
+    ],
+    "details": [
+      "Material: Cotton jersey",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-006",
+    "name": "Terracotta Everyday Tee",
+    "brand": "AuraStyle",
+    "category": "T-Shirts",
+    "price": 649,
+    "stock": 38,
+    "color": "brown",
+    "material": "Cotton jersey",
+    "season": "Summer",
+    "description": "A warm-toned staple for easy summer outfits, with a classic neckline and relaxed silhouette.",
+    "images": [
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#ad6247"
+      }
+    ],
+    "details": [
+      "Material: Cotton jersey",
+      "Season: Summer",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-007",
+    "name": "Meadow Midi Dress",
+    "brand": "AuraStyle",
+    "category": "Dresses",
+    "price": 1899,
+    "stock": 18,
+    "color": "green",
+    "material": "Viscose blend",
+    "season": "Summer",
+    "description": "A flowing midi silhouette for daytime gatherings, cafe visits and relaxed weekend plans.",
+    "images": [
+      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Green",
+        "hex": "#63795b"
+      }
+    ],
+    "details": [
+      "Material: Viscose blend",
+      "Season: Summer",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-008",
+    "name": "Evening Edit Midi Dress",
+    "brand": "AuraStyle",
+    "category": "Dresses",
+    "price": 2499,
+    "stock": 14,
+    "color": "black",
+    "material": "Polyester blend",
+    "season": "All season",
+    "description": "An understated occasion dress to style with minimal accessories and heels for dinner or a party.",
+    "images": [
+      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#151515"
+      }
+    ],
+    "details": [
+      "Material: Polyester blend",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-009",
+    "name": "Rose Daylight Dress",
+    "brand": "AuraStyle",
+    "category": "Dresses",
+    "price": 1799,
+    "stock": 20,
+    "color": "pink",
+    "material": "Cotton blend",
+    "season": "Summer",
+    "description": "An easy day dress with a soft silhouette for sunny afternoons and holiday packing.",
+    "images": [
+      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Pink",
+        "hex": "#dca4a1"
+      }
+    ],
+    "details": [
+      "Material: Cotton blend",
+      "Season: Summer",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-010",
+    "name": "City Denim Jacket",
+    "brand": "AuraStyle",
+    "category": "Outerwear",
+    "price": 2299,
+    "stock": 16,
+    "color": "blue",
+    "material": "Denim",
+    "season": "All season",
+    "description": "A versatile layer for cool evenings. The regular fit works over tees, shirts and casual dresses.",
+    "images": [
+      "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#486c91"
+      }
+    ],
+    "details": [
+      "Material: Denim",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-011",
+    "name": "Midnight Rider Jacket",
+    "brand": "AuraStyle",
+    "category": "Outerwear",
+    "price": 3299,
+    "stock": 12,
+    "color": "black",
+    "material": "Synthetic leather",
+    "season": "Winter",
+    "description": "A structured evening layer with a clean profile, designed to finish denim and monochrome outfits.",
+    "images": [
+      "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#181818"
+      }
+    ],
+    "details": [
+      "Material: Synthetic leather",
+      "Season: Winter",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-012",
+    "name": "Cloud Fleece Hoodie",
+    "brand": "AuraStyle",
+    "category": "Outerwear",
+    "price": 1699,
+    "stock": 28,
+    "color": "grey",
+    "material": "Cotton fleece blend",
+    "season": "Winter",
+    "description": "A soft hooded layer for travel and colder campus mornings, with an easy everyday fit.",
+    "images": [
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Grey",
+        "hex": "#8d9298"
+      }
+    ],
+    "details": [
+      "Material: Cotton fleece blend",
+      "Season: Winter",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-013",
+    "name": "Oatmeal Textured Knit",
+    "brand": "AuraStyle",
+    "category": "Knitwear",
+    "price": 1999,
+    "stock": 21,
+    "color": "beige",
+    "material": "Cotton knit",
+    "season": "Winter",
+    "description": "A textured crew-neck knit for comfortable layering through cooler days and evenings.",
+    "images": [
+      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Beige",
+        "hex": "#cfbea3"
+      }
+    ],
+    "details": [
+      "Material: Cotton knit",
+      "Season: Winter",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-014",
+    "name": "Forest Weekend Knit",
+    "brand": "AuraStyle",
+    "category": "Knitwear",
+    "price": 2199,
+    "stock": 17,
+    "color": "green",
+    "material": "Cotton knit",
+    "season": "Winter",
+    "description": "A versatile dark knit to layer over shirts or pair with straight-leg jeans for a casual evening.",
+    "images": [
+      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Green",
+        "hex": "#3f5b45"
+      }
+    ],
+    "details": [
+      "Material: Cotton knit",
+      "Season: Winter",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-015",
+    "name": "Indigo Straight Jeans",
+    "brand": "AuraStyle",
+    "category": "Denim",
+    "price": 1799,
+    "stock": 30,
+    "color": "blue",
+    "material": "Cotton denim",
+    "season": "All season",
+    "description": "Classic straight-leg denim with an everyday fit. A flexible starting point for casual wardrobes.",
+    "images": [
+      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#29476e"
+      }
+    ],
+    "details": [
+      "Material: Cotton denim",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-016",
+    "name": "Washed Black Straight Jeans",
+    "brand": "AuraStyle",
+    "category": "Denim",
+    "price": 1899,
+    "stock": 25,
+    "color": "black",
+    "material": "Cotton denim",
+    "season": "All season",
+    "description": "Dark straight-leg jeans that transition from college days to dinner with a change of shoes.",
+    "images": [
+      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#353535"
+      }
+    ],
+    "details": [
+      "Material: Cotton denim",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-017",
+    "name": "Everyday Low Top Sneakers",
+    "brand": "AuraStyle",
+    "category": "Footwear",
+    "price": 1999,
+    "stock": 35,
+    "color": "white",
+    "material": "Synthetic upper",
+    "season": "All season",
+    "description": "Low-top casual shoes for everyday styling with jeans, dresses and relaxed trousers.",
+    "images": [
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f4f3ec"
+      }
+    ],
+    "details": [
+      "Material: Synthetic upper",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-018",
+    "name": "City Walk Sneakers",
+    "brand": "AuraStyle",
+    "category": "Footwear",
+    "price": 2299,
+    "stock": 24,
+    "color": "brown",
+    "material": "Synthetic upper",
+    "season": "All season",
+    "description": "An easy casual sneaker silhouette for commuting, campus outfits and weekend plans.",
+    "images": [
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#b8865e"
+      }
+    ],
+    "details": [
+      "Material: Synthetic upper",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-019",
+    "name": "Evening Block Heels",
+    "brand": "AuraStyle",
+    "category": "Footwear",
+    "price": 2199,
+    "stock": 18,
+    "color": "beige",
+    "material": "Synthetic upper",
+    "season": "All season",
+    "description": "A block-heel silhouette for occasion dressing, from understated midi dresses to tailored trousers.",
+    "images": [
+      "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "colors": [
+      {
+        "name": "Beige",
+        "hex": "#c5a383"
+      }
+    ],
+    "details": [
+      "Material: Synthetic upper",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-020",
+    "name": "Campus Everyday Backpack",
+    "brand": "AuraStyle",
+    "category": "Bags",
+    "price": 1499,
+    "stock": 28,
+    "color": "black",
+    "material": "Polyester",
+    "season": "All season",
+    "description": "A practical everyday carry for college essentials and short outings, with adjustable shoulder straps.",
+    "images": [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#202020"
+      }
+    ],
+    "details": [
+      "Material: Polyester",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-021",
+    "name": "Weekend Travel Backpack",
+    "brand": "AuraStyle",
+    "category": "Bags",
+    "price": 1999,
+    "stock": 19,
+    "color": "blue",
+    "material": "Polyester",
+    "season": "All season",
+    "description": "A casual backpack for daily essentials and weekend travel. Pair with comfortable layered outfits.",
+    "images": [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [],
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#34475c"
+      }
+    ],
+    "details": [
+      "Material: Polyester",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-022",
+    "name": "Minimal Dial Watch",
+    "brand": "AuraStyle",
+    "category": "Accessories",
+    "price": 1799,
+    "stock": 24,
+    "color": "black",
+    "material": "Stainless steel case",
+    "season": "All season",
+    "description": "A simple analogue watch to finish everyday and smart-casual looks without overwhelming them.",
+    "images": [
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#222222"
+      }
+    ],
+    "details": [
+      "Material: Stainless steel case",
+      "Season: All season",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-023",
+    "name": "Classic Everyday Sunglasses",
+    "brand": "AuraStyle",
+    "category": "Accessories",
+    "price": 899,
+    "stock": 36,
+    "color": "black",
+    "material": "Polycarbonate frame",
+    "season": "Summer",
+    "description": "A classic frame shape for finishing casual sunny-day looks. Sample specifications do not certify UV protection.",
+    "images": [
+      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#1b1b1b"
+      }
+    ],
+    "details": [
+      "Material: Polycarbonate frame",
+      "Season: Summer",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  },
+  {
+    "catalog_key": "aurastyle-sample-024",
+    "name": "Warm Tortoise Sunglasses",
+    "brand": "AuraStyle",
+    "category": "Accessories",
+    "price": 999,
+    "stock": 30,
+    "color": "brown",
+    "material": "Polycarbonate frame",
+    "season": "Summer",
+    "description": "A warm-toned frame for summer styling and travel outfits. Sample specifications do not certify UV protection.",
+    "images": [
+      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85"
+    ],
+    "sizes": [],
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#80573d"
+      }
+    ],
+    "details": [
+      "Material: Polycarbonate frame",
+      "Season: Summer",
+      "Sample catalog item; photograph is illustrative. Confirm final product specifications and inventory before retail use."
+    ],
+    "active": true
+  }
+]

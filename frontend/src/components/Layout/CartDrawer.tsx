@@ -1,9 +1,10 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { useStore } from '../../hooks/useStore';
-import { formatPrice } from '../../utils/format';
-import { X, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
-import { Button } from '../Common/Button';
+import { useDialog } from "../../hooks/useDialog";
+import React from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { useStore } from "../../hooks/useStore";
+import { formatPrice } from "../../utils/format";
+import { X, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+import { Button } from "../Common/Button";
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -11,17 +12,24 @@ interface CartDrawerProps {
   onCheckoutSuccess: () => void;
 }
 
-export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onCheckoutSuccess }) => {
-  const { cart, updateCartQuantity, removeFromCart, clearCart, showToast } = useStore();
+export const CartDrawer: React.FC<CartDrawerProps> = ({
+  isOpen,
+  onClose,
+  onCheckoutSuccess,
+}) => {
+  const dialogRef = useDialog(isOpen, onClose);
+  const { cart, updateCartQuantity, removeFromCart, clearCart, showToast } =
+    useStore();
 
-  const totalPrice = cart.reduce((total, item) => total + item.product.price * item.quantity, 0);
+  const totalPrice = cart.reduce(
+    (total, item) => total + item.product.price * item.quantity,
+    0,
+  );
 
   const handleCheckout = () => {
     if (cart.length === 0) return;
-    clearCart();
     onClose();
-    onCheckoutSuccess();
-    showToast('Your order has been secured. Thank you for shopping with AuraStyle.', 'success');
+    useStore.getState().setActivePage("checkout");
   };
 
   return (
@@ -34,17 +42,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onCheck
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
+            aria-label="Close dialog"
             className="fixed inset-0 bg-black/60 backdrop-blur-md z-[80]"
           />
 
           {/* Checkout slideout drawer */}
           <motion.div
-            initial={{ x: '100%' }}
+            initial={{ x: "100%" }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 28, stiffness: 220 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", damping: 28, stiffness: 220 }}
             className="fixed right-0 top-0 bottom-0 max-w-md w-full bg-white/95 dark:bg-neutral-950/95 border-l border-neutral-200 dark:border-neutral-900 shadow-2xl z-[90] flex flex-col backdrop-blur-xl"
             id="cart-drawer"
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Shopping bag"
           >
             {/* Header */}
             <div className="p-6 border-b border-neutral-150 dark:border-neutral-900 flex items-center justify-between">
@@ -56,6 +69,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onCheck
               </div>
               <button
                 onClick={onClose}
+                aria-label="Close dialog"
                 className="p-2 -mr-2 rounded-full text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 transition-colors"
               >
                 <X className="w-5 h-5" />
@@ -72,7 +86,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onCheck
                       Your bag is vacant
                     </h3>
                     <p className="text-xs text-neutral-400 dark:text-neutral-500 mt-2 max-w-[240px]">
-                      Add luxury garments and accessories from our collections to curate your look.
+                      Add luxury garments and accessories from our collections
+                      to curate your look.
                     </p>
                   </div>
                 </div>
@@ -103,10 +118,19 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onCheck
                             {item.product.brand}
                           </h4>
                           <button
-                            onClick={() => removeFromCart(item.product.id, item.selectedSize, item.selectedColor)}
+                            onClick={() =>
+                              removeFromCart(
+                                item.product.id,
+                                item.selectedSize,
+                                item.selectedColor,
+                              )
+                            }
                             className="text-neutral-400 hover:text-rose-500 transition-colors"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2
+                              aria-label="Remove item"
+                              className="w-3.5 h-3.5"
+                            />
                           </button>
                         </div>
                         <h3 className="text-sm font-sans font-medium text-neutral-900 dark:text-neutral-100 line-clamp-1">
@@ -114,7 +138,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onCheck
                         </h3>
                         <div className="flex gap-3 mt-1.5 text-xs text-neutral-500">
                           {item.selectedSize && (
-                            <span>Size: <strong className="text-neutral-700 dark:text-neutral-300">{item.selectedSize}</strong></span>
+                            <span>
+                              Size:{" "}
+                              <strong className="text-neutral-700 dark:text-neutral-300">
+                                {item.selectedSize}
+                              </strong>
+                            </span>
                           )}
                           {item.selectedColor && (
                             <span className="flex items-center gap-1">
@@ -132,19 +161,46 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onCheck
                       <div className="flex items-center justify-between mt-3">
                         <div className="flex items-center border border-neutral-200 dark:border-neutral-800 rounded-md bg-white dark:bg-neutral-950">
                           <button
-                            onClick={() => updateCartQuantity(item.product.id, item.quantity - 1, item.selectedSize, item.selectedColor)}
+                            disabled={item.quantity <= 1}
+                            onClick={() =>
+                              updateCartQuantity(
+                                item.product.id,
+                                item.quantity - 1,
+                                item.selectedSize,
+                                item.selectedColor,
+                              )
+                            }
                             className="p-1 px-2 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
                           >
-                            <Minus className="w-3 h-3" />
+                            <Minus
+                              aria-label="Decrease quantity"
+                              className="w-3 h-3"
+                            />
                           </button>
                           <span className="text-xs px-2 font-mono font-medium text-neutral-800 dark:text-neutral-200">
                             {item.quantity}
                           </span>
                           <button
-                            onClick={() => updateCartQuantity(item.product.id, item.quantity + 1, item.selectedSize, item.selectedColor)}
+                            disabled={
+                              cart
+                                .filter((i) => i.product.id === item.product.id)
+                                .reduce((sum, i) => sum + i.quantity, 0) >=
+                              item.product.stock
+                            }
+                            onClick={() =>
+                              updateCartQuantity(
+                                item.product.id,
+                                item.quantity + 1,
+                                item.selectedSize,
+                                item.selectedColor,
+                              )
+                            }
                             className="p-1 px-2 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
                           >
-                            <Plus className="w-3 h-3" />
+                            <Plus
+                              aria-label="Increase quantity"
+                              className="w-3 h-3"
+                            />
                           </button>
                         </div>
                         <span className="text-sm font-mono text-neutral-900 dark:text-neutral-100 font-medium">
@@ -166,8 +222,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onCheck
                     <span className="font-mono">{formatPrice(totalPrice)}</span>
                   </div>
                   <div className="flex justify-between text-xs text-neutral-500">
-                    <span>Premium Insured Shipping</span>
-                    <span className="font-mono text-emerald-500">Complimentary</span>
+                    <span>Shipping</span>
+                    <span className="font-mono text-emerald-500">
+                      Calculated at checkout
+                    </span>
                   </div>
                   <div className="h-px bg-neutral-200 dark:bg-neutral-800 my-2" />
                   <div className="flex justify-between items-baseline">
@@ -180,7 +238,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onCheck
                   </div>
                 </div>
 
-                <Button variant="primary" className="w-full mt-2" onClick={handleCheckout}>
+                <Button
+                  variant="primary"
+                  className="w-full mt-2"
+                  onClick={handleCheckout}
+                >
                   Secure Checkout
                 </Button>
               </div>

@@ -1,61 +1,47 @@
-import os
+"""Optional local FAISS index; not imported by core storefront requests."""
+
+from pathlib import Path
 import faiss
 import numpy as np
 
-INDEX_PATH = "embeddings/vectors.index"
-IDS_PATH = "embeddings/product_ids.npy"
-
-DIMENSION = 512
+ROOT = Path(__file__).resolve().parents[1] / "embeddings"
 
 
 class VectorDatabase:
-
-    def __init__(self):
-
-        if os.path.exists(INDEX_PATH):
-
-            print("Loading existing FAISS index...")
-
-            self.index = faiss.read_index(INDEX_PATH)
-
-            self.product_ids = list(np.load(IDS_PATH))
-
-        else:
-
-            print("Creating new FAISS index...")
-
-            self.index = faiss.IndexFlatIP(DIMENSION)
-
-            self.product_ids = []
+    def __init__(self, reset=False):
+        ROOT.mkdir(exist_ok=True)
+        self.index = faiss.IndexFlatIP(512)
+        self.product_ids = []
+        if (
+            not reset
+            and (ROOT / "vectors.index").exists()
+            and (ROOT / "product_ids.npy").exists()
+        ):
+            self.index = faiss.read_index(str(ROOT / "vectors.index"))
+            self.product_ids = np.load(
+                ROOT / "product_ids.npy", allow_pickle=False
+            ).tolist()
+            if self.index.ntotal != len(self.product_ids):
+                raise ValueError("Index metadata mismatch. Rebuild index.")
 
     def add_embedding(self, product_id, embedding):
-
-        self.index.add(embedding)
-
+        if product_id in self.product_ids:
+            return
+        self.index.add(embedding.astype("float32"))
         self.product_ids.append(product_id)
 
-        self.save()
-
     def search(self, embedding, k=5):
-
-        distances, indices = self.index.search(embedding, k)
-
-        results = []
-
-        for distance, idx in zip(distances[0], indices[0]):
-
-            if idx == -1:
-                continue
-
-            results.append({
-                "product_id": int(self.product_ids[idx]),
-                "score": float(distance)
-            })
-
-        return results
+        scores, ids = self.index.search(embedding.astype("float32"), k)
+        return [
+            dict(product_id=int(self.product_ids[i]), score=float(score))
+            for score, i in zip(scores[0], ids[0])
+            if 0 <= i < len(self.product_ids)
+        ]
 
     def save(self):
-
-        faiss.write_index(self.index, INDEX_PATH)
-
-        np.save(IDS_PATH, np.array(self.product_ids))
+        faiss.write_index(self.index, str(ROOT / "vectors.index"))
+        np.save(
+            ROOT / "product_ids.npy",
+            np.array(self.product_ids, dtype="int64"),
+            allow_pickle=False,
+        )

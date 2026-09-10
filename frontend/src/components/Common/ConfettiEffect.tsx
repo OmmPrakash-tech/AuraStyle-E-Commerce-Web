@@ -1,11 +1,14 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 
 interface ConfettiEffectProps {
   active: boolean;
   onComplete?: () => void;
 }
 
-export const ConfettiEffect: React.FC<ConfettiEffectProps> = ({ active, onComplete }) => {
+export const ConfettiEffect: React.FC<ConfettiEffectProps> = ({
+  active,
+  onComplete,
+}) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -14,7 +17,7 @@ export const ConfettiEffect: React.FC<ConfettiEffectProps> = ({ active, onComple
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     // Make canvas full screen
@@ -23,15 +26,15 @@ export const ConfettiEffect: React.FC<ConfettiEffectProps> = ({ active, onComple
       canvas.height = window.innerHeight;
     };
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener("resize", resizeCanvas);
 
     // Golden luxury particle colors
     const colors = [
-      'rgba(212, 175, 55, 0.95)',  // Metallic Gold
-      'rgba(255, 215, 0, 0.9)',    // Bright Gold
-      'rgba(243, 229, 171, 0.85)', // Champagne Gold
-      'rgba(192, 192, 192, 0.9)',   // Silver Sparkle
-      'rgba(250, 240, 230, 0.8)',   // Pearl White
+      "rgba(212, 175, 55, 0.95)", // Metallic Gold
+      "rgba(255, 215, 0, 0.9)", // Bright Gold
+      "rgba(243, 229, 171, 0.85)", // Champagne Gold
+      "rgba(192, 192, 192, 0.9)", // Silver Sparkle
+      "rgba(250, 240, 230, 0.8)", // Pearl White
     ];
 
     interface Particle {
@@ -120,7 +123,7 @@ export const ConfettiEffect: React.FC<ConfettiEffectProps> = ({ active, onComple
     animate();
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
+      window.removeEventListener("resize", resizeCanvas);
       cancelAnimationFrame(animationId);
     };
   }, [active, onComplete]);

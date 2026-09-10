@@ -1,39 +1,53 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { useStore } from '../hooks/useStore';
-import { formatPrice } from '../utils/format';
-import { Heart, Trash2, ShoppingBag, Search, Sparkles } from 'lucide-react';
-import { Button } from '../components/Common/Button';
+import { getProduct } from "../services/productService";
+import { errorMessage } from "../services/api";
+import React from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { useStore } from "../hooks/useStore";
+import { formatPrice } from "../utils/format";
+import { Heart, Trash2, ShoppingBag, Search, Sparkles } from "lucide-react";
+import { Button } from "../components/Common/Button";
 
-export const Wishlist: React.FC<{ onQuickView: (product: any) => void }> = ({ onQuickView }) => {
-  const { wishlist, toggleWishlist, addToCart, showToast, setActivePage } = useStore();
+export const Wishlist: React.FC<{ onQuickView: (product: any) => void }> = ({
+  onQuickView,
+}) => {
+  const { wishlist, toggleWishlist, addToCart, showToast, setActivePage } =
+    useStore();
 
   const handleRemove = (product: any, e: React.MouseEvent) => {
     e.stopPropagation();
     toggleWishlist(product);
-    showToast(`${product.name} removed from your favorites.`, 'success');
+    showToast(`${product.name} removed from your favorites.`, "success");
   };
 
-  const handleMoveToCart = (product: any, e: React.MouseEvent) => {
+  const handleMoveToCart = async (product: any, e: React.MouseEvent) => {
     e.stopPropagation();
-    addToCart(product, 1, product.sizes?.[0], product.colors?.[0]?.hex);
-    toggleWishlist(product); // remove from wishlist after moving
-    showToast(`${product.name} moved to your dressing room.`, 'success');
+    try {
+      const fresh = await getProduct(product.id);
+      addToCart(fresh, 1, fresh.sizes?.[0], fresh.colors?.[0]?.hex);
+      toggleWishlist(product);
+      showToast("Moved to your bag.");
+    } catch (e) {
+      showToast(errorMessage(e), "error");
+    }
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20 space-y-12" id="wishlist-page">
-      
+    <div
+      className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20 space-y-12"
+      id="wishlist-page"
+    >
       {/* Page Header */}
       <div className="text-center md:text-left space-y-3 pb-8 border-b border-neutral-150 dark:border-neutral-900/60">
-        <span className="text-[10px] font-mono text-amber-500 uppercase tracking-[0.25em] block">
+        <span className="text-xs font-mono text-amber-500 uppercase tracking-[0.25em] block">
           YOUR SAVED GARMENTS
         </span>
         <h1 className="text-4xl md:text-6xl font-sans font-medium text-neutral-900 dark:text-white tracking-tight leading-none">
           Favorites
         </h1>
         <p className="text-xs sm:text-sm text-neutral-400 dark:text-neutral-500 max-w-xl leading-relaxed">
-          Your personal gallery of highly coveted items. Keep them saved here for custom outfit coordination, or move them directly into your dressing room.
+          Your personal gallery of highly coveted items. Keep them saved here
+          for custom outfit coordination, or move them directly into your
+          dressing room.
         </p>
       </div>
 
@@ -51,26 +65,24 @@ export const Wishlist: React.FC<{ onQuickView: (product: any) => void }> = ({ on
               <Heart className="w-12 h-12 text-neutral-300 dark:text-neutral-800 stroke-[1.2] animate-pulse" />
               <div className="absolute top-0 right-0 w-3 h-3 bg-amber-500 rounded-full animate-ping" />
             </div>
-            
+
             <div className="space-y-1.5">
               <h3 className="text-sm font-sans font-medium uppercase tracking-widest text-neutral-855 dark:text-neutral-300">
                 Your gallery is vacant
               </h3>
               <p className="text-xs text-neutral-400 dark:text-neutral-500 max-w-xs mx-auto leading-relaxed">
-                Add luxury items as you browse our collections, or request custom selections from your Personal Stylist.
+                Add luxury items as you browse our collections, or request
+                custom selections from your Personal Stylist.
               </p>
             </div>
 
             <div className="pt-4 flex flex-col sm:flex-row gap-4">
-              <Button
-                variant="primary"
-                onClick={() => setActivePage('shop')}
-              >
+              <Button variant="primary" onClick={() => setActivePage("shop")}>
                 Browse Catalog
               </Button>
               <Button
                 variant="secondary"
-                onClick={() => setActivePage('stylist')}
+                onClick={() => setActivePage("stylist")}
               >
                 <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-pulse mr-2" />
                 Ask Stylist AI
@@ -90,12 +102,13 @@ export const Wishlist: React.FC<{ onQuickView: (product: any) => void }> = ({ on
               {wishlist.map((item, idx) => (
                 <motion.div
                   key={item.id}
+                  id={`product-card-${item.id}`}
                   initial={{ opacity: 0, scale: 0.95, y: 15 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9, y: -15 }}
-                  transition={{ type: 'spring', damping: 20 }}
+                  transition={{ type: "spring", damping: 20 }}
                   onClick={() => onQuickView(item)}
-                  className="group border border-neutral-150 dark:border-neutral-900 bg-white dark:bg-neutral-950/40 rounded-2xl overflow-hidden cursor-pointer flex flex-col h-[400px]"
+                  className="group border border-neutral-150 dark:border-neutral-900 bg-white dark:bg-neutral-950/40 rounded-2xl overflow-hidden cursor-pointer flex flex-col"
                 >
                   {/* Photo area */}
                   <div className="relative w-full aspect-[4/5] overflow-hidden bg-neutral-50 dark:bg-neutral-900">
@@ -105,7 +118,7 @@ export const Wishlist: React.FC<{ onQuickView: (product: any) => void }> = ({ on
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       referrerPolicy="no-referrer"
                     />
-                    
+
                     {/* Delete overlay click */}
                     <button
                       onClick={(e) => handleRemove(item, e)}
@@ -119,7 +132,7 @@ export const Wishlist: React.FC<{ onQuickView: (product: any) => void }> = ({ on
                   {/* Description details */}
                   <div className="p-4 flex-1 flex flex-col justify-between border-t border-neutral-150 dark:border-neutral-900">
                     <div className="space-y-1">
-                      <span className="text-[9px] font-mono text-neutral-400 uppercase tracking-wider block">
+                      <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
                         {item.brand}
                       </span>
                       <h4 className="text-xs font-sans font-medium text-neutral-900 dark:text-neutral-100 line-clamp-1">
@@ -132,7 +145,7 @@ export const Wishlist: React.FC<{ onQuickView: (product: any) => void }> = ({ on
 
                     <button
                       onClick={(e) => handleMoveToCart(item, e)}
-                      className="mt-3 w-full py-2 border border-neutral-200 dark:border-neutral-800 rounded-xl text-neutral-700 dark:text-neutral-300 hover:bg-neutral-950 dark:hover:bg-white hover:text-white dark:hover:text-neutral-950 transition-all text-[10px] font-mono uppercase tracking-widest flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="mt-3 w-full py-2 border border-neutral-200 dark:border-neutral-800 rounded-xl text-neutral-700 dark:text-neutral-300 hover:bg-neutral-950 dark:hover:bg-white hover:text-white dark:hover:text-neutral-950 transition-all text-xs font-mono uppercase tracking-widest flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <ShoppingBag className="w-3.5 h-3.5" />
                       Move to dressing

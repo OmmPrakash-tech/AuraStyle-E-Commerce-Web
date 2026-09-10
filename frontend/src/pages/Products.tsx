@@ -1,8 +1,8 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { ProductGrid } from '../components/Products/ProductGrid';
-import { useStore } from '../hooks/useStore';
-import { Search, Sparkles } from 'lucide-react';
+import React from "react";
+import { motion } from "motion/react";
+import { ProductGrid } from "../components/Products/ProductGrid";
+import { useStore } from "../hooks/useStore";
+import { Search, Sparkles } from "lucide-react";
 
 interface ProductsPageProps {
   onQuickView: (product: any) => void;
@@ -12,18 +12,21 @@ export const Products: React.FC<ProductsPageProps> = ({ onQuickView }) => {
   const { searchQuery, setSearchQuery } = useStore();
 
   return (
-    <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20 space-y-12" id="products-page">
-      
+    <div
+      className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20 space-y-12"
+      id="products-page"
+    >
       {/* Editorial Page Header */}
       <div className="text-center md:text-left space-y-3 pb-8 border-b border-neutral-150 dark:border-white/10">
-        <span className="text-[11px] font-mono text-indigo-500 dark:text-indigo-400 uppercase tracking-[0.3em] block font-semibold">
+        <span className="text-xs font-mono text-indigo-500 dark:text-indigo-400 uppercase tracking-[0.3em] block font-semibold">
           HAUTE COUTURE CATALOG
         </span>
         <h1 className="text-4xl md:text-6xl font-serif italic font-light text-neutral-900 dark:text-white tracking-tight leading-none">
           The Collections
         </h1>
         <p className="text-xs sm:text-sm text-neutral-400 dark:text-neutral-500 max-w-xl leading-relaxed font-light">
-          Examine architectural silhouettes, technical accessories, and Italian leather finishes. Filter by category, seek recommendations, or review detailed 3D perspectives.
+          Explore apparel, footwear and accessories. Filter by category, compare
+          prices or ask your stylist for ideas.
         </p>
       </div>
 
@@ -43,13 +46,13 @@ export const Products: React.FC<ProductsPageProps> = ({ onQuickView }) => {
           </div>
           {searchQuery ? (
             <button
-              onClick={() => setSearchQuery('')}
+              onClick={() => setSearchQuery("")}
               className="px-4 py-2 text-xs font-mono text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors"
             >
               Clear
             </button>
           ) : (
-            <div className="px-4 py-2 text-[10px] font-mono uppercase tracking-widest text-indigo-400 font-bold select-none">
+            <div className="px-4 py-2 text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold select-none">
               Filter
             </div>
           )}
@@ -58,7 +61,6 @@ export const Products: React.FC<ProductsPageProps> = ({ onQuickView }) => {
 
       {/* Main Masonry Grid */}
       <ProductGrid onQuickView={onQuickView} />
-
     </div>
   );
 };

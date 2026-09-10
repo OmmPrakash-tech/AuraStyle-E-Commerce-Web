@@ -1,0 +1,11 @@
+.env
+.env.*
+.venv
+__pycache__
+*.pyc
+.test-runtime
+backups
+instance
+uploads
+embeddings
+tests

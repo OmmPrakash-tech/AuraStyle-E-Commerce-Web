@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 export function useIntersectionObserver(options: TriggerOnceOptions = {}) {
   const [isIntersecting, setIsIntersecting] = useState(false);
@@ -23,7 +23,12 @@ export function useIntersectionObserver(options: TriggerOnceOptions = {}) {
         observer.unobserve(currentElement);
       }
     };
-  }, [options.root, options.rootMargin, options.threshold, options.triggerOnce]);
+  }, [
+    options.root,
+    options.rootMargin,
+    options.threshold,
+    options.triggerOnce,
+  ]);
 
   return [elementRef, isIntersecting] as const;
 }

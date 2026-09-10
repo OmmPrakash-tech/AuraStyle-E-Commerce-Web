@@ -1,12 +1,22 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { useStore } from '../../hooks/useStore';
-import { useScrollPosition } from '../../hooks/useScrollPosition';
-import { useTheme } from '../../context/ThemeContext';
-import { cn } from '../../utils/cn';
-import { Search, ShoppingBag, Heart, Sparkles, Sun, Moon, Menu, X, User } from 'lucide-react';
-import { CartDrawer } from './CartDrawer';
-import { ConfettiEffect } from '../Common/ConfettiEffect';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { useStore } from "../../hooks/useStore";
+import { useScrollPosition } from "../../hooks/useScrollPosition";
+import { useTheme } from "../../context/ThemeContext";
+import { cn } from "../../utils/cn";
+import {
+  Search,
+  ShoppingBag,
+  Heart,
+  Sparkles,
+  Sun,
+  Moon,
+  Menu,
+  X,
+  User,
+} from "lucide-react";
+import { CartDrawer } from "./CartDrawer";
+import { ConfettiEffect } from "../Common/ConfettiEffect";
 
 export const Navbar: React.FC = () => {
   const {
@@ -29,10 +39,20 @@ export const Navbar: React.FC = () => {
   const isScrolled = scrollY > 20;
 
   const navItems = [
-    { id: 'home', label: 'Salon' },
-    { id: 'shop', label: 'Collections' },
-    { id: 'stylist', label: 'AI Stylist', icon: <Sparkles className="w-3.5 h-3.5 inline mr-1 text-amber-500 animate-pulse" /> },
-    { id: 'wishlist', label: 'Wishlist', badge: wishlist.length > 0 ? wishlist.length : undefined },
+    { id: "home", label: "Salon" },
+    { id: "shop", label: "Collections" },
+    {
+      id: "stylist",
+      label: "AI Stylist",
+      icon: (
+        <Sparkles className="w-3.5 h-3.5 inline mr-1 text-amber-500 animate-pulse" />
+      ),
+    },
+    {
+      id: "wishlist",
+      label: "Wishlist",
+      badge: wishlist.length > 0 ? wishlist.length : undefined,
+    },
   ];
 
   return (
@@ -40,20 +60,19 @@ export const Navbar: React.FC = () => {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ type: 'spring', damping: 20, stiffness: 120 }}
+        transition={{ type: "spring", damping: 20, stiffness: 120 }}
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b',
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b",
           isScrolled
-            ? 'bg-white/80 dark:bg-[#050505]/75 backdrop-blur-3xl py-3 border-neutral-150/50 dark:border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.02)]'
-            : 'bg-transparent py-6 border-transparent'
+            ? "bg-white/80 dark:bg-[#050505]/75 backdrop-blur-3xl py-3 border-neutral-150/50 dark:border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.02)]"
+            : "bg-transparent py-6 border-transparent",
         )}
         id="navbar"
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          
           {/* Brand Logo with dynamic weight & scale */}
           <button
-            onClick={() => setActivePage('home')}
+            onClick={() => setActivePage("home")}
             className="flex items-center space-x-2 cursor-pointer outline-none focus:ring-0"
           >
             <motion.span
@@ -67,7 +86,7 @@ export const Navbar: React.FC = () => {
           </button>
 
           {/* Nav Items (Desktop) with active underline sliding */}
-          <div className="hidden md:flex items-center space-x-10">
+          <div className="hidden lg:flex items-center space-x-6">
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -78,7 +97,7 @@ export const Navbar: React.FC = () => {
                   {item.icon}
                   {item.label}
                   {item.badge !== undefined && (
-                    <span className="ml-1.5 px-1.5 py-0.5 rounded-full text-[9px] bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-bold font-sans">
+                    <span className="ml-1.5 px-1.5 py-0.5 rounded-full text-xs bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-bold font-sans">
                       {item.badge}
                     </span>
                   )}
@@ -87,7 +106,7 @@ export const Navbar: React.FC = () => {
                   <motion.div
                     layoutId="activeNavIndicator"
                     className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-neutral-900 dark:bg-white rounded-full"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
               </button>
@@ -96,12 +115,6 @@ export const Navbar: React.FC = () => {
 
           {/* Control Actions (Right Side) */}
           <div className="flex items-center space-x-3 md:space-x-5">
-            {/* AI Live Concierge Status Indicator Badge */}
-            <div className="hidden lg:flex items-center bg-black/5 dark:bg-white/5 backdrop-blur-xl border border-neutral-200/50 dark:border-white/10 px-3.5 py-1.5 rounded-full select-none">
-              <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse mr-2" />
-              <span className="text-[9px] uppercase tracking-widest font-mono font-bold text-neutral-700 dark:text-neutral-200">AI Live: Concierge</span>
-            </div>
-
             {/* Search Icon expands trigger */}
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -121,7 +134,7 @@ export const Navbar: React.FC = () => {
               className="p-2 text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white cursor-pointer rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
               aria-label="Toggle Theme Mode"
             >
-              {theme === 'dark' ? (
+              {theme === "dark" ? (
                 <Sun className="w-4 h-4 md:w-[18px] md:h-[18px] stroke-[1.8]" />
               ) : (
                 <Moon className="w-4 h-4 md:w-[18px] md:h-[18px] stroke-[1.8]" />
@@ -144,8 +157,8 @@ export const Navbar: React.FC = () => {
                     animate={{ scale: 1, rotate: 0 }}
                     exit={{ scale: 0, rotate: 45 }}
                     key={totalCartItems}
-                    transition={{ type: 'spring', stiffness: 500, damping: 15 }}
-                    className="absolute -top-0.5 -right-0.5 w-4.5 h-4.5 bg-amber-500 text-white dark:text-neutral-950 font-sans text-[10px] font-bold rounded-full flex items-center justify-center shadow-lg"
+                    transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                    className="absolute -top-0.5 -right-0.5 w-4.5 h-4.5 bg-amber-500 text-white dark:text-neutral-950 font-sans text-xs font-bold rounded-full flex items-center justify-center shadow-lg"
                   >
                     {totalCartItems}
                   </motion.span>
@@ -157,10 +170,12 @@ export const Navbar: React.FC = () => {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => setActivePage('profile')}
+              onClick={() => setActivePage("profile")}
               className={cn(
-                'p-2 rounded-full cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors',
-                activePage === 'profile' ? 'text-neutral-900 dark:text-white bg-neutral-100 dark:bg-neutral-900' : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
+                "p-2 rounded-full cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors",
+                activePage === "profile"
+                  ? "text-neutral-900 dark:text-white bg-neutral-100 dark:bg-neutral-900"
+                  : "text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white",
               )}
               aria-label="User Profile"
             >
@@ -171,7 +186,7 @@ export const Navbar: React.FC = () => {
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 md:hidden text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white cursor-pointer rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
+              className="p-2 lg:hidden text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white cursor-pointer rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
               aria-label="Toggle Mobile Menu"
             >
               {isMobileMenuOpen ? (
@@ -188,10 +203,10 @@ export const Navbar: React.FC = () => {
           {isMobileMenuOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
+              animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="md:hidden border-t border-neutral-150 dark:border-neutral-900 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-xl overflow-hidden"
+              className="lg:hidden border-t border-neutral-150 dark:border-neutral-900 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-xl overflow-hidden"
             >
               <div className="px-6 py-6 flex flex-col space-y-4">
                 {navItems.map((item) => (
@@ -202,16 +217,16 @@ export const Navbar: React.FC = () => {
                       setIsMobileMenuOpen(false);
                     }}
                     className={cn(
-                      'py-2 text-left text-sm tracking-widest uppercase font-mono cursor-pointer',
+                      "py-2 text-left text-sm tracking-widest uppercase font-mono cursor-pointer",
                       activePage === item.id
-                        ? 'text-neutral-900 dark:text-white font-semibold'
-                        : 'text-neutral-500 dark:text-neutral-400'
+                        ? "text-neutral-900 dark:text-white font-semibold"
+                        : "text-neutral-500 dark:text-neutral-400",
                     )}
                   >
                     {item.icon}
                     {item.label}
                     {item.badge !== undefined && (
-                      <span className="ml-2 px-1.5 py-0.5 rounded-full text-[9px] bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-bold font-sans">
+                      <span className="ml-2 px-1.5 py-0.5 rounded-full text-xs bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-bold font-sans">
                         {item.badge}
                       </span>
                     )}
@@ -233,7 +248,10 @@ export const Navbar: React.FC = () => {
       />
 
       {/* Secure Checkout Gold Sparkles Confetti */}
-      <ConfettiEffect active={showConfetti} onComplete={() => setShowConfetti(false)} />
+      <ConfettiEffect
+        active={showConfetti}
+        onComplete={() => setShowConfetti(false)}
+      />
     </>
   );
 };

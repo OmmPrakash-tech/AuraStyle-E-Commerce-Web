@@ -114,3 +114,11 @@ htmlcov/
 
 *.tmp
 *.temp
+# Safe examples are versioned; local data and test output are not.
+!.env.example
+!**/.env.example
+backend/backups/
+backend/.test-runtime/
+frontend/test-results/
+frontend/playwright-report/
+node_modules/
